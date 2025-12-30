@@ -1,10 +1,25 @@
 @import "tailwindcss";
 
+/* =========================
+   THEME / PALETA (Preto + Branco + Verde)
+   ========================= */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Base */
+  --bg: 9 9 11;            /* zinc-950 */
+  --text: 255 255 255;     /* branco */
+  --panel: 255 255 255;    /* branco p/ overlays */
+
+  /* Verde (brand) */
+  --brand: 34 197 94;      /* emerald-500 */
+  --brand2: 16 185 129;    /* emerald-600 */
+  --brandSoft: 52 211 153; /* emerald-400 */
+
+  /* Mantém compatibilidade com o que você já tinha */
+  --background: rgb(var(--bg));
+  --foreground: rgb(var(--text));
 }
 
+/* Tailwind v4 theme tokens (seu projeto já está usando @theme) */
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -12,15 +27,102 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
+/* Opcional: se o usuário estiver em light mode, ainda deixamos escuro (site é dark) */
+@media (prefers-color-scheme: light) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: rgb(var(--bg));
+    --foreground: rgb(var(--text));
   }
 }
 
+/* =========================
+   BASE
+   ========================= */
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+/* =========================
+   UTILITÁRIOS (classes que você vai usar no Tailwind)
+   ========================= */
+
+/* Fundo do site com degradê moderno (preto + verde bem sutil) */
+.bg-app {
+  background:
+    radial-gradient(900px 500px at 12% -10%, rgba(var(--brand), 0.18), transparent 60%),
+    radial-gradient(700px 420px at 90% 0%, rgba(var(--brand2), 0.14), transparent 55%),
+    radial-gradient(900px 600px at 50% 120%, rgba(255,255,255, 0.06), transparent 55%),
+    rgb(var(--bg));
+}
+
+/* Card/balão padrão */
+.panel {
+  background: rgba(var(--panel), 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  backdrop-filter: blur(10px);
+}
+
+/* Borda com degradê verde (efeito moderno) */
+.border-brand {
+  position: relative;
+}
+.border-brand::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    rgba(var(--brandSoft), 0.70),
+    rgba(var(--brand2), 0.30),
+    rgba(255, 255, 255, 0.10)
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* Botão principal verde com degradê */
+.btn-brand {
+  background: linear-gradient(135deg, rgba(var(--brandSoft), 1), rgba(var(--brand2), 1));
+  color: #041108;
+}
+
+/* Glow verde no hover */
+.glow-brand:hover {
+  box-shadow:
+    0 0 0 1px rgba(var(--brand), 0.25),
+    0 12px 35px rgba(var(--brand), 0.22);
+}
+
+/* Badge verde */
+.badge-brand {
+  border: 1px solid rgba(var(--brand), 0.25);
+  background: rgba(var(--brand), 0.12);
+  color: rgba(var(--brandSoft), 1);
+}
+
+/* =========================
+   ANIMAÇÃO (mantida)
+   ========================= */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.rise-up {
+  opacity: 0;
+  animation: rise 700ms ease-out forwards;
 }
